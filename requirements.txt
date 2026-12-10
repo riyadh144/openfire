@@ -1,0 +1,3 @@
+# Only needed for DXF import (crossfire.cam). The driver, planner, runner and web UI use the standard library only.
+ezdxf>=1.1        # MIT
+pyclipper>=1.3    # MIT (Clipper: Boost Software License)

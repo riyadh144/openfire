@@ -1,0 +1,155 @@
+{
+ "id": "powermax45-t45m",
+ "name": "Hypertherm Powermax45 (T45m shielded)",
+ "cutter": "Hypertherm Powermax45 (T45m machine torch)",
+ "consumables": "T45m shielded",
+ "source": "Transcribed from the cut-chart image supplied by the user on 2026-12-06 (TORCH SETUP, T45m shielded consumables, Mild steel, English; air flow hot 320 / cold 360 scfh). The image ends at 1/2 in and has no kerf column. Not valid for other cutters such as the Razorweld 45.",
+ "materials": {
+  "Mild steel": [
+   {
+    "label": "26 Ga",
+    "thickness_in": 0.018,
+    "amps": 30,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.0,
+    "speed_ipm": 360,
+    "max_speed_ipm": 400,
+    "arc_voltage": 117
+   },
+   {
+    "label": "22 Ga",
+    "thickness_in": 0.03,
+    "amps": 30,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.0,
+    "speed_ipm": 340,
+    "max_speed_ipm": 400,
+    "arc_voltage": 116
+   },
+   {
+    "label": "20 Ga",
+    "thickness_in": 0.036,
+    "amps": 30,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.0,
+    "speed_ipm": 320,
+    "max_speed_ipm": 400,
+    "arc_voltage": 115
+   },
+   {
+    "label": "16 Ga",
+    "thickness_in": 0.06,
+    "amps": 30,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.2,
+    "speed_ipm": 225,
+    "max_speed_ipm": 280,
+    "arc_voltage": 111
+   },
+   {
+    "label": "20 Ga",
+    "thickness_in": 0.036,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.0,
+    "speed_ipm": 380,
+    "max_speed_ipm": 400,
+    "arc_voltage": 115
+   },
+   {
+    "label": "16 Ga",
+    "thickness_in": 0.06,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.0,
+    "speed_ipm": 350,
+    "max_speed_ipm": 400,
+    "arc_voltage": 116
+   },
+   {
+    "label": "14 Ga",
+    "thickness_in": 0.075,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.1,
+    "speed_ipm": 280,
+    "max_speed_ipm": 360,
+    "arc_voltage": 117
+   },
+   {
+    "label": "12 Ga",
+    "thickness_in": 0.105,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.3,
+    "speed_ipm": 190,
+    "max_speed_ipm": 240,
+    "arc_voltage": 117
+   },
+   {
+    "label": "10 Ga",
+    "thickness_in": 0.135,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.4,
+    "speed_ipm": 140,
+    "max_speed_ipm": 175,
+    "arc_voltage": 117
+   },
+   {
+    "label": "3/16 in",
+    "thickness_in": 0.188,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.5,
+    "speed_ipm": 85,
+    "max_speed_ipm": 110,
+    "arc_voltage": 118
+   },
+   {
+    "label": "1/4 in",
+    "thickness_in": 0.25,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.6,
+    "speed_ipm": 60,
+    "max_speed_ipm": 75,
+    "arc_voltage": 120
+   },
+   {
+    "label": "3/8 in",
+    "thickness_in": 0.375,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": 0.15,
+    "pierce_delay_s": 0.9,
+    "speed_ipm": 32,
+    "max_speed_ipm": 40,
+    "arc_voltage": 122
+   },
+   {
+    "label": "1/2 in",
+    "thickness_in": 0.5,
+    "amps": 45,
+    "cut_height_in": 0.06,
+    "pierce_height_in": null,
+    "pierce_delay_s": null,
+    "speed_ipm": 20,
+    "max_speed_ipm": 25,
+    "arc_voltage": 132,
+    "note": "The chart gives no pierce height or pierce delay at this thickness. Start the cut from the plate edge, or test-pierce on scrap first."
+   }
+  ]
+ }
+}

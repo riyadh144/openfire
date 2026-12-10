@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# editors / office lock files
+.~lock.*#
+*.swp
+.vscode/
+.idea/
+
+# local captures and scratch output
+*.pcap
+*.pcapng
+*.log

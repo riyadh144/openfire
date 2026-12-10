@@ -1,0 +1,38 @@
+{
+  "id": "razorweld45",
+  "name": "Razorweld 45",
+  "cutter": "Razorweld 45 (Jasic-built)",
+  "consumables": "not stated in the chart",
+  "source": "Transcribed from the cut-chart image supplied by the user on 2026-12-06 as the Razorweld 45 chart (no title in the image). Columns: arc current, arc voltage, pierce delay, thickness, maximum and optimum travel speed. The chart gives no cut height, pierce height, kerf or nozzle size. Speed used = optimum IPM column. Blank pierce delays are left blank (not given).",
+  "materials": {
+    "Mild steel": [
+      {"label": "26 Ga", "thickness_mm": 0.5, "amps": 25, "arc_voltage": 147, "pierce_delay_s": null, "max_speed_ipm": 638, "speed_ipm": 415},
+      {"label": "22 Ga", "thickness_mm": 0.8, "amps": 25, "arc_voltage": 148, "pierce_delay_s": null, "max_speed_ipm": 500, "speed_ipm": 325},
+      {"label": "18 Ga", "thickness_mm": 1.3, "amps": 25, "arc_voltage": 149, "pierce_delay_s": null, "max_speed_ipm": 312, "speed_ipm": 203},
+      {"label": "16 Ga", "thickness_mm": 1.5, "amps": 25, "arc_voltage": 152, "pierce_delay_s": null, "max_speed_ipm": 178, "speed_ipm": 114},
+      {"label": "14 Ga", "thickness_mm": 1.9, "amps": 40, "arc_voltage": 144, "pierce_delay_s": 0.25, "max_speed_ipm": 640, "speed_ipm": 221,
+       "note": "The chart's maximum speed (640 ipm) looks like a typo: it is higher than the 16 Ga row. The optimum speed is used."},
+      {"label": "10 Ga", "thickness_mm": 3.4, "amps": 40, "arc_voltage": 146, "pierce_delay_s": 0.50, "max_speed_ipm": 151, "speed_ipm": 98},
+      {"label": "3/16 in", "thickness_mm": 4.7, "amps": 40, "arc_voltage": 147, "pierce_delay_s": 0.75, "max_speed_ipm": 97, "speed_ipm": 63},
+      {"label": "1/4 in", "thickness_mm": 6.4, "amps": 40, "arc_voltage": 149, "pierce_delay_s": 1.00, "max_speed_ipm": 74, "speed_ipm": 48}
+    ],
+    "Stainless steel": [
+      {"label": "26 Ga", "thickness_mm": 0.5, "amps": 25, "arc_voltage": 139, "pierce_delay_s": null, "max_speed_ipm": 631, "speed_ipm": 410},
+      {"label": "22 Ga", "thickness_mm": 0.8, "amps": 25, "arc_voltage": 139, "pierce_delay_s": null, "max_speed_ipm": 496, "speed_ipm": 322,
+       "note": "The chart prints 6179 mm/min next to 322 IPM (322 IPM is about 8179 mm/min). The IPM value is used."},
+      {"label": "18 Ga", "thickness_mm": 1.3, "amps": 40, "arc_voltage": 142, "pierce_delay_s": 0.25, "max_speed_ipm": 592, "speed_ipm": 335},
+      {"label": "16 Ga", "thickness_mm": 1.5, "amps": 40, "arc_voltage": 144, "pierce_delay_s": 0.25, "max_speed_ipm": 374, "speed_ipm": 243},
+      {"label": "14 Ga", "thickness_mm": 1.9, "amps": 40, "arc_voltage": 144, "pierce_delay_s": 0.25, "max_speed_ipm": 221, "speed_ipm": 144},
+      {"label": "10 Ga", "thickness_mm": 3.4, "amps": 40, "arc_voltage": 147, "pierce_delay_s": 0.50, "max_speed_ipm": 107, "speed_ipm": 70},
+      {"label": "3/16 in", "thickness_mm": 4.7, "amps": 40, "arc_voltage": 149, "pierce_delay_s": 0.75, "max_speed_ipm": 67, "speed_ipm": 44},
+      {"label": "1/4 in", "thickness_mm": 6.4, "amps": 40, "arc_voltage": 149, "pierce_delay_s": 1.00, "max_speed_ipm": 47, "speed_ipm": 31}
+    ],
+    "Aluminum": [
+      {"label": "1/32 in", "thickness_mm": 0.8, "amps": 25, "arc_voltage": 150, "pierce_delay_s": null, "max_speed_ipm": 610, "speed_ipm": 397},
+      {"label": "1/16 in", "thickness_mm": 1.5, "amps": 25, "arc_voltage": 152, "pierce_delay_s": null, "max_speed_ipm": 266, "speed_ipm": 174},
+      {"label": "3/32 in", "thickness_mm": 2.4, "amps": 40, "arc_voltage": 146, "pierce_delay_s": 0.25, "max_speed_ipm": 293, "speed_ipm": 190},
+      {"label": "1/8 in", "thickness_mm": 3.2, "amps": 40, "arc_voltage": 149, "pierce_delay_s": 0.50, "max_speed_ipm": 204, "speed_ipm": 133},
+      {"label": "1/4 in", "thickness_mm": 6.4, "amps": 40, "arc_voltage": 151, "pierce_delay_s": 1.00, "max_speed_ipm": 78, "speed_ipm": 49}
+    ]
+  }
+}

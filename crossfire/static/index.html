@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossFire Control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">CrossFire <span>Control</span></div>
+  <div class="badges">
+    <span id="conn" class="badge off">Offline</span>
+    <span id="mstate" class="badge">-</span>
+    <span id="torch" class="badge torch">Torch off</span>
+  </div>
+  <div class="header-actions">
+    <button id="btnEnable" class="btn">Enable</button>
+    <button id="btnEstop" class="estop" title="E-stop (Esc)">E-STOP</button>
+  </div>
+</header>
+
+<div id="faultBar" class="fault hidden"></div>
+
+<main>
+  <section class="panel left">
+    <div class="dro">
+      <div class="dro-row"><span class="axis">X</span><span id="wx" class="val">-</span><button class="zero" data-axes="x">Zero</button></div>
+      <div class="dro-row"><span class="axis">Y</span><span id="wy" class="val">-</span><button class="zero" data-axes="y">Zero</button></div>
+      <div class="dro-sub">Machine <span id="mx">-</span>, <span id="my">-</span> in</div>
+      <div class="row2">
+        <button class="btn zero" data-axes="xy">Zero XY</button>
+        <button id="btnGoZero" class="btn">Go to zero</button>
+      </div>
+    </div>
+
+    <h3>Jog</h3>
+    <div class="jog">
+      <div class="pad">
+        <button class="jogbtn" data-dx="-1" data-dy="1">&#8598;</button>
+        <button class="jogbtn" data-dx="0" data-dy="1">Y+</button>
+        <button class="jogbtn" data-dx="1" data-dy="1">&#8599;</button>
+        <button class="jogbtn" data-dx="-1" data-dy="0">X&minus;</button>
+        <button id="btnStopJog" class="jogstop" title="Stop motion">&#9632;</button>
+        <button class="jogbtn" data-dx="1" data-dy="0">X+</button>
+        <button class="jogbtn" data-dx="-1" data-dy="-1">&#8601;</button>
+        <button class="jogbtn" data-dx="0" data-dy="-1">Y&minus;</button>
+        <button class="jogbtn" data-dx="1" data-dy="-1">&#8600;</button>
+      </div>
+      <div class="seg" id="stepSel">
+        <button data-step="0" class="on">Cont.</button>
+        <button data-step="1">1</button>
+        <button data-step="0.1">0.1</button>
+        <button data-step="0.01">0.01</button>
+        <button data-step="0.001">0.001</button>
+      </div>
+      <div class="seg" id="speedSel">
+        <button data-fast="0" class="on">Slow</button>
+        <button data-fast="1">Fast</button>
+      </div>
+      <p class="hint">Arrow keys jog (Shift = fast). Space = feed hold. Esc = E-stop.</p>
+    </div>
+
+    <h3>Log</h3>
+    <div id="log" class="log"></div>
+  </section>
+
+  <section class="view">
+    <canvas id="canvas"></canvas>
+    <div class="view-tools">
+      <button id="btnFit" class="btn small">Fit</button>
+      <span id="cursorPos" class="muted"></span>
+    </div>
+    <div id="pickMenu" class="pick-menu hidden">
+      <div id="pickTitle" class="pick-title"></div>
+      <button id="pickGo" class="btn small primary">Move torch here</button>
+      <button id="pickStart" class="btn small">Start program from here</button>
+      <button id="pickCancel" class="btn small">Cancel</button>
+    </div>
+    <div class="legend">
+      <span><i class="l-cut"></i>Cut</span><span><i class="l-feed"></i>Feed, torch off</span>
+      <span><i class="l-rapid"></i>Rapid</span><span><i class="l-done"></i>Done</span>
+    </div>
+  </section>
+
+  <section class="panel right">
+    <details id="setupPanel" class="setup" open>
+      <summary>Material &amp; cutter</summary>
+      <div class="cam-grid">
+        <label class="wide">Cutter chart<select id="cutChart"></select></label>
+        <label>Material<select id="cutMaterial"></select></label>
+        <label>Thickness<select id="cutRow"></select></label>
+        <label class="wide">Or other thickness (in)<input id="cutCustom" type="number" step="0.001" min="0" placeholder="e.g. 0.125, interpolated from the chart"></label>
+        <label>Nozzle / tip<input id="cutNozzle" type="text" placeholder="e.g. 1.0 mm"></label>
+        <label>Torch height (in)<input id="cutHeight" type="number" step="0.005" min="0.01"></label>
+      </div>
+      <button id="btnCutApply" class="btn primary small">Apply</button>
+      <div id="setupCard" class="setup-card hidden"></div>
+      <div id="kerfBox" class="kerf-box hidden">
+        <button id="btnTestSquare" class="btn small">Load kerf test square</button>
+        <span class="pair"><input id="kerfMeasured" type="number" step="0.001" placeholder="measured size (in)">
+        <button id="btnKerfSave" class="btn small">Save kerf</button></span>
+      </div>
+    </details>
+
+    <div class="file">
+      <label class="btn primary file-btn">Open G-code, DXF or STEP<input id="fileInput" type="file" accept=".nc,.ngc,.tap,.gcode,.txt,.cnc,.dxf,.step,.stp"></label>
+      <div id="progName" class="prog-name muted">No program loaded</div>
+      <div id="progInfo" class="prog-info"></div>
+      <div id="progWarn" class="prog-warn"></div>
+      <button id="btnSaveGcode" class="btn small hidden">Save G-code</button>
+    </div>
+
+    <details id="camPanel" class="cam hidden" open>
+      <summary>CAM (from DXF / STEP)</summary>
+      <div id="camUnfold" class="cam-unfold hidden"></div>
+      <div class="cam-grid">
+        <label>Kerf (in)<input id="cam_kerf_in" type="number" step="0.005" min="0"></label>
+        <label>Feed (ipm)<input id="cam_feed_ipm" type="number" step="5" min="1"></label>
+        <label>Lead-in (in)<input id="cam_lead_in_in" type="number" step="0.01" min="0"></label>
+        <label>Overcut (in)<input id="cam_overcut_in" type="number" step="0.01" min="0"></label>
+        <label>Small hole &le; (in)<input id="cam_small_hole_in" type="number" step="0.05" min="0"></label>
+        <label>Small hole feed %<input id="cam_small_hole_feed_pct" type="number" step="5" min="10" max="100"></label>
+        <label>Units<select id="cam_units"><option value="auto">auto</option><option>in</option><option>mm</option><option>cm</option></select></label>
+        <label>Margin (in)<input id="cam_margin_in" type="number" step="0.05" min="0"></label>
+        <label class="wide">Cut order<select id="cam_order">
+          <option value="nearest">Nearest: shortest travel</option>
+          <option value="spread">Spread heat: less warping, more travel</option></select></label>
+        <label class="check"><input id="cam_reverse" type="checkbox"> Reverse directions</label>
+        <label class="wide">Bend lines<select id="cam_bend_mode">
+          <option value="perforate">Perforate: slots for hand bending</option>
+          <option value="ignore">Ignore: don't cut bend lines</option></select></label>
+        <label>Slot length (in)<input id="cam_bend_slot_in" type="number" step="0.05" min="0.05"></label>
+        <label>Tab (in)<input id="cam_bend_tab_in" type="number" step="0.01" min="0.02"></label>
+        <label>Slot end gap (in)<input id="cam_bend_end_in" type="number" step="0.01" min="0"></label>
+        <label id="camKRow" class="hidden">K-factor (STEP unfold)<input id="cam_k_factor" type="number" step="0.01" min="0.01" max="1"></label>
+        <label id="camRRow" class="hidden">Bend radius mm (sharp-corner models, 0 = thickness)<input id="cam_bend_radius_mm" type="number" step="0.1" min="0"></label>
+        <label>Bend layer names<input id="cam_bend_layer_pattern" type="text" placeholder="bend|fold"></label>
+      </div>
+      <div class="cam-layers" id="camLayers"></div>
+      <button id="btnRegen" class="btn primary small">Regenerate</button>
+    </details>
+
+    <div class="run">
+      <button id="btnStart" class="btn go">Cycle start</button>
+      <button id="btnHold" class="btn warn">Feed hold</button>
+      <button id="btnResume" class="btn">Resume</button>
+      <button id="btnStop" class="btn danger">Stop</button>
+    </div>
+    <div class="resume">
+      <label>Start from line <input id="startLine" type="number" min="1" step="1" placeholder="beginning"></label>
+      <label class="check" title="Light the torch only where the program pierces: lighting mid-contour gouges the part">
+        <input id="snapPierce" type="checkbox" checked> back up to the pierce</label>
+      <button id="btnClearStart" class="btn small">Clear</button>
+    </div>
+    <p class="hint">Click a line in the listing to start from it.</p>
+    <div class="override">
+      <label>Feed override <span id="ovVal">100%</span></label>
+      <input id="override" type="range" min="10" max="150" step="5" value="100">
+    </div>
+    <div class="runstate">Program: <b id="runState">idle</b> <span id="lineNo" class="muted"></span></div>
+
+    <div id="listing" class="listing"></div>
+    <button id="btnSettings" class="btn small">Settings</button>
+  </section>
+</main>
+
+<dialog id="settingsDlg">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <div class="grid">
+      <label>Acceleration (in/s&sup2;)<input name="accel_ips2" type="number" step="0.5"></label>
+      <label>Rapid speed (ipm)<input name="rapid_ipm" type="number" step="1"></label>
+      <label>Jog slow (ipm)<input name="jog_slow_ipm" type="number" step="1"></label>
+      <label>Jog fast (ipm)<input name="jog_fast_ipm" type="number" step="1"></label>
+      <label>Pierce delay (s)<input name="pierce_delay_s" type="number" step="0.05"></label>
+      <label>Corner deviation (in)<input name="junction_deviation_in" type="number" step="0.0005"></label>
+      <label class="check"><input name="torch_off_on_hold" type="checkbox"> Torch off during feed hold</label>
+      <label class="check"><input name="soft_limits_enabled" type="checkbox"> Soft limits (machine coordinates)</label>
+      <label>X min / max (in)<span class="pair"><input name="soft_x0" type="number" step="0.1"><input name="soft_x1" type="number" step="0.1"></span></label>
+      <label>Y min / max (in)<span class="pair"><input name="soft_y0" type="number" step="0.1"><input name="soft_y1" type="number" step="0.1"></span></label>
+    </div>
+    <p class="hint">There are no limit switches. To use soft limits, park the torch at the table's front-left corner and press
+      <b>Set machine home here</b>. That's lost when the controller is powered off.</p>
+    <div class="dlg-actions">
+      <button type="button" id="btnSetHome" class="btn">Set machine home here</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="btn">Cancel</button>
+      <button id="btnSaveSettings" value="save" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
