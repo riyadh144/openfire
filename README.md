@@ -1,4 +1,5 @@
 # CrossFire Gen 1 USB sniffer
+This is written pretty much all with AI. There was never a way I could do all this in a weekend without it.
 
 Records what Mach3 sends to and receives from the original (Mach3) CrossFire motion
 controller, one labelled action at a time. Then it helps decode the protocol.
